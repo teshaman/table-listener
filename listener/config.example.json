@@ -1,0 +1,4 @@
+{
+  "port": 30312,
+  "origins": ["https://your-game.forge-vtt.com", "http://localhost:30000"]
+}

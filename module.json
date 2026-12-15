@@ -1,0 +1,18 @@
+{
+  "id": "table-listener",
+  "title": "Table Listener",
+  "description": "Forwards the chat lines of chosen players from the GM's browser to a listener on the GM's PC, so a Claude Code session can act on them with Familiar and answer in chat. GM client only; connects to ws://localhost.",
+  "version": "1.0.0",
+  "manifest": "https://github.com/teshaman/table-listener/releases/latest/download/module.json",
+  "download": "https://github.com/teshaman/table-listener/releases/download/1.0.0/module.zip",
+  "authors": [
+    { "name": "Pillars of Palor" }
+  ],
+  "esmodules": [
+    "./scripts/table-listener.mjs"
+  ],
+  "compatibility": {
+    "minimum": "13.0",
+    "verified": "14.365"
+  }
+}

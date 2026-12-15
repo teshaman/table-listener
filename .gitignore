@@ -1,0 +1,5 @@
+backups/
+*.zip
+RELEASE_NOTES.md
+listener/SESSION_START.md
+listener/config.json
