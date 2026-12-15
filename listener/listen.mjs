@@ -48,7 +48,7 @@ function onMessage(raw) {
   let msg;
   try { msg = JSON.parse(raw); } catch (_) { return; }
   if (msg?.type === "hello") {
-    say(`TABLE LISTENER foundry connected world=${word(msg.world)} gm=${word(msg.user)} players=${word((msg.players ?? []).join(","))} trigger=${word(msg.trigger)}`);
+    say(`TABLE LISTENER foundry connected world=${word(msg.world)} gm=${word(msg.user)} players=${word((msg.players ?? []).join(","))} trigger=${word(msg.trigger)} readaloud=${msg.speak ? "foundry" : "off"}`);
     return;
   }
   if (msg?.type !== "chat" || typeof msg.id !== "string") return;

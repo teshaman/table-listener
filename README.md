@@ -13,6 +13,15 @@ Lets chosen players type in the Foundry chat and have Claude Code act on it.
 
 The player then writes, for example, `!give me a torch` in the chat.
 
+## Read aloud
+
+Tick **Read typed lines aloud** and everyone at the table hears the chosen players' trigger lines. Every browser speaks for itself with its built-in voices, so there is no API key, no cost and almost no delay, and it works without the listener.
+
+- **Voice** takes part of a voice name. List the voices of your browser with `game.modules.get("table-listener").api.voices()` in the console, try one with `...api.testVoice("Hello", "David")`.
+- Voices differ per browser and computer. Microsoft Edge has the most natural ones.
+- Each player sets their own volume; 0 turns it off for them.
+- A browser stays silent until its page has been clicked once. Whispers are only spoken to those who can read them.
+
 ## Safety
 
 - Only the active GM's browser connects; players never do.
