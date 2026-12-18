@@ -28,6 +28,7 @@ let reconnectTimer = null;
 let backoff = 2000;
 let wasOpen = false;
 let stopping = false;
+let forwarding = false; // what mayForward() said when the connection was last set up
 const waiting = [];
 
 /* -------------------------------------------- */
@@ -109,9 +110,11 @@ Hooks.once("ready", () => {
   game.modules.get(MOD).api = { status, restart, voices, testVoice };
   warmUpVoices();
   Hooks.on("createChatMessage", onChatMessage);
-  // The active GM can change when a GM logs in or out: re-check who forwards.
-  Hooks.on("userConnected", () => setTimeout(restart, 500));
-  if (mayForward()) connect();
+  // The active GM can change when a GM logs in or out: re-check who forwards. A player joining
+  // or leaving changes nothing, so the connection is only touched when the answer changes.
+  Hooks.on("userConnected", () => setTimeout(() => { if (mayForward() !== forwarding) restart(); }, 500));
+  forwarding = mayForward();
+  if (forwarding) connect();
 });
 
 /* -------------------------------------------- */
@@ -342,7 +345,8 @@ function disconnect() {
 
 function restart() {
   disconnect();
-  if (mayForward()) setTimeout(connect, 250);
+  forwarding = mayForward();
+  if (forwarding) setTimeout(connect, 250);
 }
 
 function scheduleReconnect() {
